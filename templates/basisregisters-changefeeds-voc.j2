@@ -1,4 +1,4 @@
-{% extends "voc2.j2" %}
+{% extends "impl.j2" %}
 
 {% block metainfo %}
 <div class="head" role="metainfo" id="metainfo">
@@ -13,7 +13,7 @@
         </dd>
         <dt>Opmerkingen en feedback</dt>
         <dd>
-           <a href="{{ data.metadata.feedbackurl }}">{{ data.metadata.feedbackurl }}</a>
+           <a href="mailto:digitaal.vlaanderen@vlaanderen.be">digitaal.vlaanderen@vlaanderen.be</a>
         </dd>
         <dd>
            <a href="{{ data.metadata.standaardregisterurl }}">{{ data.metadata.standaardregisterurl }}</a>
@@ -28,10 +28,17 @@
         {% endif %}
      </dl>
 </div>
+
 {% endblock %}
 
 {% block summary %}
 <p>
-Basisregisters Changefeeds Vocabularium bevat alle termen die specifiek zijn voor het Implementatiemodel van de Basisregisters Changefeeds.
+    Basisregisters changefeeds voorzien een manier om de registers lokaal up-to-date te houden door middel van change-events.
+    Deze changefeeds zijn een oplossing specifiek voor de basisregisters waarvoor dit implementatiemodel enkele termen voorziet
+    zodat deze ook gelezen kunnen worden op een interoperable manier als Linked Data.
+</p>
+<p>
+    De inhoud van de wijzigingen zelf, zijn niet beschreven omdat deze niet stabiel aangeboden worden,
+    de gebruiker moet zelf dynamsich de wijzigingen interpreteren volgens het dataschema dat meegegeven is door de basisregisters.
 </p>
 {% endblock %}

@@ -1,9 +1,44 @@
 {% extends "impl.j2" %}
 
-{% block summary %}
-<p>Vul hier een samenvatting van mijn implementatiemodel in.</p>
+{% block metainfo %}
+<div class="head" role="metainfo" id="metainfo">
+     <dl>
+        <dt>Brondata</dt>
+        <dd>
+           <a href="https://github.com/Informatievlaanderen/OSLOthema-basisregisters-changefeeds/releases/tag/{{ data.metadata.branchtag }}">https://github.com/Informatievlaanderen/OSLOthema-basisregisters-changefeeds/releases/tag/{{ data.metadata.branchtag }}</a>
+        </dd>
+        <dt>Changelog</dt>
+        <dd>
+           <a href="{{ data.metadata.documentroot }}/resources/CHANGELOG.md">{{ data.metadata.documentroot }}/resources/CHANGELOG.md</a>
+        </dd>
+        <dt>Opmerkingen en feedback</dt>
+        <dd>
+           <a href="mailto:digitaal.vlaanderen@vlaanderen.be">digitaal.vlaanderen@vlaanderen.be</a>
+        </dd>
+        <dd>
+           <a href="{{ data.metadata.standaardregisterurl }}">{{ data.metadata.standaardregisterurl }}</a>
+        </dd>
+        {% if data.metadata.dependencies %}
+           <dt>Afhankelijkheden</dt>
+           <dd>
+              {% for dep in metadata.dependencies %}
+                 <a href="{{ dep.packageurl }}">{{ dep.packagelabel }}</a>
+              {% endfor %}
+           </dd>
+        {% endif %}
+     </dl>
+</div>
+
 {% endblock %}
 
-{% block status %}
-<p>(Verwijder dit blok om een geautomatiseerde standaardparagraaf te laten verschijnen.)</p>
+{% block summary %}
+<p>
+    Basisregisters changefeeds voorzien een manier om de registers lokaal up-to-date te houden door middel van change-events.
+    Deze changefeeds zijn een oplossing specifiek voor de basisregisters waarvoor dit implementatiemodel enkele termen voorziet
+    zodat deze ook gelezen kunnen worden op een interoperable manier als Linked Data.
+</p>
+<p>
+    De inhoud van de wijzigingen zelf, zijn niet beschreven omdat deze niet stabiel aangeboden worden,
+    de gebruiker moet zelf dynamsich de wijzigingen interpreteren volgens het dataschema dat meegegeven is door de basisregisters.
+</p>
 {% endblock %}
